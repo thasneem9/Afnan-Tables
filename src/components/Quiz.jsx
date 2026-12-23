@@ -1,7 +1,7 @@
 import './quiz.css'
 import { useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-
+import { useNavigate } from 'react-router-dom'
 const Quiz = () => {
 
     useEffect(() => {
@@ -17,7 +17,7 @@ const Quiz = () => {
         bgMusic.pause()
     }
 }, [])
-
+const navigate = useNavigate()
 
     const location = useLocation()
     const number = location.state ?? 1
@@ -95,6 +95,13 @@ const isCorrect = Number(answer) === correctAnswer
 
     return (
         <div className="quiz-main">
+             <button
+            className="back-button"
+            onClick={() => navigate('/')}
+            title="Back to tables"
+        >
+            ←
+        </button>
             <p>Table of {number}</p>
 
             <h2>

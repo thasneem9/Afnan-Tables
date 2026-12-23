@@ -5,17 +5,25 @@ import MusicPlayer from './MusicPlayer'
 
 
 const Home = () => {
-    const [name, setName] = useState('')
-    const [submitted, setSubmitted] = useState(false)
+ const [name, setName] = useState(() => {
+    return localStorage.getItem('playerName') || ''
+})
 
-    const handleSubmit = (e) => {
-        e.preventDefault()
+const [submitted, setSubmitted] = useState(() => {
+    return !!localStorage.getItem('playerName')
+})
 
-        if (name.trim() !== '') {
-            setSubmitted(true)
-        }
+const handleSubmit = (e) => {
+    e.preventDefault()
+
+    if (name.trim() !== '') {
+        const playerName = name.trim()
+
+        localStorage.setItem('playerName', playerName)
+        setName(playerName)
+        setSubmitted(true)
     }
-
+}
     return (
         <>
       {submitted && <MusicPlayer />}
