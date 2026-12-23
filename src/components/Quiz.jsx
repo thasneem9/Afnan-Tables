@@ -56,31 +56,33 @@ const isCorrect = Number(answer) === correctAnswer
     }, [time])
 
     // Check answer
-    const checkAnswer = () => {
-        if (feedback) return
+  const checkAnswer = () => {
+    if (feedback) return
 
-        const correctAnswer = number * questions[question]
-        const isCorrect = Number(answer) === correctAnswer
+    const correctAnswer = number * questions[question]
+    const isCorrect = Number(answer) === correctAnswer
 
-      if (isCorrect) {
-    setScore(prev => prev + 1)
-    new Audio('/correct.mp3').play()
-} else {
-    new Audio('/wrong.mp3').play()
-}
+    if (isCorrect) {
+        setScore(prev => prev + 1)
 
-        setFeedback({
-            correct: isCorrect,
-            answer: correctAnswer
-        })
-
-        setTimeout(() => {
-            setQuestion(prev => prev + 1)
-            setAnswer('')
-            setTime(10)
-            setFeedback(null)
-        }, 1500)
+        const sound = new Audio('/correct.mp3')
+        sound.volume = 1
+        sound.play().catch(error => console.log('Correct sound error:', error))
+    } else {
+        const sound = new Audio('/wrong.mp3')
+        sound.volume = 1
+        sound.play().catch(error => console.log('Wrong sound error:', error))
     }
+
+    setFeedback({ correct: isCorrect, answer: correctAnswer })
+
+    setTimeout(() => {
+        setQuestion(prev => prev + 1)
+        setAnswer('')
+        setTime(10)
+        setFeedback(null)
+    }, 1500)
+}
 
     if (question >= 10) {
         return (
