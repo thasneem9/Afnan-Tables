@@ -6,7 +6,9 @@ import MusicPlayer from './MusicPlayer'
 const Quiz = () => {
 
     useEffect(() => {
-    const bgMusic = new Audio('/bg.mp3')
+   const bgMusic = new Audio(
+    `${import.meta.env.BASE_URL}bg.mp3`
+)
     bgMusic.loop = true
     bgMusic.volume = 0.25
 
@@ -68,11 +70,15 @@ const isCorrect = Number(answer) === correctAnswer
     if (isCorrect) {
         setScore(prev => prev + 1)
 
-        const sound = new Audio('/correct.mp3')
+       const sound = new Audio(
+    `${import.meta.env.BASE_URL}correct.mp3`
+)
         sound.volume = 1
         sound.play().catch(error => console.log('Correct sound error:', error))
     } else {
-        const sound = new Audio('/wrong.mp3')
+      const sound = new Audio(
+    `${import.meta.env.BASE_URL}wrong.mp3`
+)
         sound.volume = 1
         sound.play().catch(error => console.log('Wrong sound error:', error))
     }
