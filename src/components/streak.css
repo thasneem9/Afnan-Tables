@@ -1,18 +1,17 @@
+
 .streak-card {
     position: static;
-    transform: none;
-
-    width: 240px;
+    width: 250px;
     padding: 30px 20px;
     margin: 0;
 
-    background: #fff7e6;
-    border: 3px solid #ffb02e;
+    background: #e8d5ff;
+    border: 3px solid #8b5cf6;
     border-radius: 25px;
 
     text-align: center;
-    box-shadow: 0 5px 15px #0002;
-    z-index: 10;
+    font-family: inherit;
+    box-shadow: 0 6px 15px #0002;
 }
 
 .streak-fire {
@@ -20,38 +19,38 @@
 }
 
 .streak-card h2 {
-    color: #e87500;
+    color: #24123f;
     font-size: 23px;
+    font-weight: 900;
     margin: 12px 0;
 }
 
 .streak-card p {
-    color: #8b6b43;
+    color: #594078;
     font-size: 15px;
+    font-weight: 600;
 }
+
 .streak-days {
     display: flex;
     justify-content: space-between;
     margin-top: 22px;
 }
 
-
-
 .streak-days span {
-    background: #ffe0a3;
-    color: #a65c00;
+    background: #c9a8ff;
+    color: #32165c;
     border-radius: 50%;
-      width: 29px;
+    width: 29px;
     height: 29px;
     font-size: 13px;
+    font-weight: 800;
     display: grid;
     place-items: center;
 }
 
 @media (max-width: 768px) {
     .streak-card {
-        position: static;
-        transform: none;
         width: 90%;
         max-width: 300px;
         margin: 20px auto;

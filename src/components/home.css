@@ -23,7 +23,17 @@
 
 
 
+.welcome h1 {
+    font-size: 40px;
+    font-weight: 900;
+    color: #160b2e;
+}
 
+.welcome h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #24123f;
+}
 
 
 
@@ -35,11 +45,30 @@
     box-sizing: border-box;
 }
 
+.welcome h1,
 .home-title {
+    font-size: 40px;
+    font-weight: 900;
+    color: #160b2e;
     text-align: center;
-    margin: 10px 0 35px;
 }
 
+
+.welcome h3,
+.tables-section h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #24123f;
+    text-align: center;
+}
+
+.tables-section h3 {
+    text-align: center;
+    font-size: 22px;
+    font-weight: 700;
+    color: #24123f;
+    margin: 0 auto 30px;
+}
 /* Tables on left, streak on right */
 .home-layout {
     display: grid;
@@ -57,9 +86,7 @@
     text-align: center;
 }
 
-.tables-section h3 {
-    margin-bottom: 30px;
-}
+
 
 /* Actual 3-column table grid */
 .home-layout .main-page {

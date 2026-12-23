@@ -18,6 +18,8 @@ const Quiz = () => {
         bgMusic.pause()
     }
 }, [])
+
+
 const navigate = useNavigate()
 
     const location = useLocation()
@@ -85,15 +87,31 @@ const isCorrect = Number(answer) === correctAnswer
     }, 1500)
 }
 
-    if (question >= 10) {
-         window.updateStreak?.()
-        return (
-            <div className="quiz-main">
-                <h2>Quiz completed! 🎉</h2>
-                <p>Your score: {score}/10</p>
-            </div>
-        )
+useEffect(() => {
+    if (question === 10) {
+        const today = new Date().toDateString()
+        const yesterday = new Date(Date.now() - 86400000).toDateString()
+
+        const lastPlayed = localStorage.getItem('lastPlayed')
+        let streak = Number(localStorage.getItem('streak')) || 0
+
+        if (lastPlayed !== today) {
+            streak = lastPlayed === yesterday ? streak + 1 : 1
+
+            localStorage.setItem('streak', streak)
+            localStorage.setItem('lastPlayed', today)
+        }
     }
+}, [question])
+
+if (question >= 10) {
+    return (
+        <div className="quiz-main">
+            <h2>Quiz completed! 🎉</h2>
+            <p>Your score: {score}/10</p>
+        </div>
+    )
+}
 
     return (
         <div className="quiz-main">
