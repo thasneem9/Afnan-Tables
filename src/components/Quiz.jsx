@@ -26,10 +26,10 @@ const navigate = useNavigate()
     const number = location.state ?? 1
 
     // Generate questions in random order
-    const [questions] = useState(() =>
-        Array.from({ length: 10 }, (_, i) => i + 1)
-            .sort(() => Math.random() - 0.5)
-    )
+ const [questions] = useState(() =>
+    Array.from({ length: 10 }, (_, i) => i + 1)
+        .sort(() => Math.random() - 0.5)
+)
 
     const [question, setQuestion] = useState(0)
     const [answer, setAnswer] = useState('')
