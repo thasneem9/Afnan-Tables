@@ -1,0 +1,60 @@
+import { useState } from 'react'
+import TableCard from "./TableCard"
+import './home.css'
+import MusicPlayer from './MusicPlayer'
+
+
+const Home = () => {
+    const [name, setName] = useState('')
+    const [submitted, setSubmitted] = useState(false)
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+
+        if (name.trim() !== '') {
+            setSubmitted(true)
+        }
+    }
+
+    return (
+        <>
+      {submitted && <MusicPlayer />}
+            {!submitted ? (
+                <div className="welcome">
+                    <h1>HEY THERE! </h1>
+                    <h3>First, what's your name?</h3>
+
+                    <form onSubmit={handleSubmit}>
+                        <input
+                            type="text"
+                            placeholder="Enter your name..."
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                        />
+
+                        <button type="submit">Let's Gooo</button>
+                    </form>
+                </div>
+            ) : (
+                <>
+                    <h1>HEY {name.toUpperCase()}!!!! </h1>
+                    <h3>Pick a table to start the QUIZ!</h3>
+
+                    <div className="main-page">
+            
+                        <TableCard number={2} />
+                        <TableCard number={3} />
+                        <TableCard number={4} />
+
+                        <TableCard number={6} />
+                        <TableCard number={7} />
+                        <TableCard number={8} />
+                        <TableCard number={9} />
+                    </div>
+                </>
+            )}
+        </>
+    )
+}
+
+export default Home

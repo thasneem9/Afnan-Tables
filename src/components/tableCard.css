@@ -1,0 +1,37 @@
+
+.main {
+    width: 250px;
+    height: 180px;
+
+    background: #ffcf56;
+    border: 5px solid white;
+    border-radius: 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    cursor: pointer;
+
+    box-shadow: 0 9px 0 #d99c25;
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.main p {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 45px;
+    font-weight: 700;
+    color: #68451b;
+}
+
+.main:hover {
+    transform: translateY(-8px) rotate(-2deg);
+    box-shadow: 0 15px 0 #d99c25;
+}
+
+.main:active {
+    transform: translateY(4px);
+    box-shadow: 0 4px 0 #d99c25;
+}
