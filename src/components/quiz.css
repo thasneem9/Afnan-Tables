@@ -199,3 +199,13 @@ body {
         font-size: 23px;
     }
 }
+
+.result-meme {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    max-height: 350px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 12px;
+}

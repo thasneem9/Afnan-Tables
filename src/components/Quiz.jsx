@@ -38,6 +38,7 @@ const navigate = useNavigate()
     const [time, setTime] = useState(10)
     const [score, setScore] = useState(0)
     const [feedback, setFeedback] = useState(null)
+    const [meme, setMeme] = useState('')
     
     const correctAnswer = number * questions[question]
 const isCorrect = Number(answer) === correctAnswer
@@ -109,12 +110,29 @@ useEffect(() => {
         }
     }
 }, [question])
+useEffect(() => {
+    if (question === 10) {
+        const folder = score <= 6 ? 'lose_memes' : 'win_memes'
 
+        const randomMeme = Math.floor(Math.random() * 12) + 1
+
+        setMeme(
+            `${import.meta.env.BASE_URL}${folder}/meme${randomMeme}.png`
+        )
+    }
+}, [question])
 if (question >= 10) {
     return (
         <div className="quiz-main">
             <h2>Quiz completed! 🎉</h2>
-            <p>Your score: {score}/10</p>
+
+            <h3>Your score: {score}/10</h3>
+
+            <img
+                src={meme}
+                alt="Your quiz result meme"
+                className="result-meme"
+            />
         </div>
     )
 }
