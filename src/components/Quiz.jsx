@@ -2,6 +2,7 @@ import './quiz.css'
 import { useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
+import MusicPlayer from './MusicPlayer'
 const Quiz = () => {
 
     useEffect(() => {
@@ -85,6 +86,7 @@ const isCorrect = Number(answer) === correctAnswer
 }
 
     if (question >= 10) {
+         window.updateStreak?.()
         return (
             <div className="quiz-main">
                 <h2>Quiz completed! 🎉</h2>
@@ -95,6 +97,7 @@ const isCorrect = Number(answer) === correctAnswer
 
     return (
         <div className="quiz-main">
+                <MusicPlayer />
              <button
             className="back-button"
             onClick={() => navigate('/')}
